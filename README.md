@@ -13,7 +13,6 @@ Matunda Fresh manually assigns delivery orders to 20 drivers based on intuition,
 ## Solution
 
 This application provides algorithmic route optimization using:
-- **Nearest Neighbor Heuristic**: Efficiently assigns deliveries to minimize travel distance
 - **Priority-based Sorting**: High-priority clients get earlier time slots
 - **Time Window Constraints**: Respects delivery time windows
 - **GPS Coordinates**: Uses real Nairobi locations for accurate distance calculations
@@ -68,26 +67,24 @@ This application provides algorithmic route optimization using:
 5. Assign each route to a specific driver
 6. Save assignments to push to driver portals
 7. View live progress on the Dashboard
+8. Check off deliveries as completed
 
 ### For Drivers:
 1. Login with driver credentials
 2. View assigned route and delivery stops
-3. Check off deliveries as completed
-4. Track working hours automatically
-5. Request time off when needed
-6. All actions sync when online
+3. Track working hours automatically
+4. Request time off when needed
+5. All actions sync when online
 
 ## Technical Details
 
 - **Distance Calculation**: Haversine formula for GPS coordinates
 - **Algorithm**: Greedy nearest neighbor with priority weighting
-- **Time Complexity**: O(n²) where n = number of deliveries
 - **Authentication**: LocalStorage-based session management
 - **Data Persistence**: LocalStorage for offline-first architecture
 - **Charts**: Chart.js for data visualization
 - **Offline Support**: Service Worker ready with sync queue
-- **Dependencies**: Chart.js (CDN)
-
+  
 ## File Structure
 
 ```
@@ -105,11 +102,7 @@ This application provides algorithmic route optimization using:
 └── README.md          # Documentation
 ```
 
-## Default Credentials
 
-- **Admin**: admin / admin123
-- **Manager**: manager / manager123
-- **Driver**: driver1 / driver123
 
 ## Future Enhancements
 
@@ -117,9 +110,8 @@ This application provides algorithmic route optimization using:
 - Real-time GPS tracking of vehicles
 - Push notifications for route updates
 - Backend API integration for true multi-user sync
-- Mobile app versions (React Native/Flutter)
-- Advanced algorithms (Genetic Algorithm, Simulated Annealing)
-- Historical analytics and reporting
+- Mobile app versions
+- Advanced algorithms 
 - Fuel consumption tracking
 - Customer feedback integration
 - SMS/Email notifications to clients
