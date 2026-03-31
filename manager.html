@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleet Manager - Matunda Fresh</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🚚 Matunda Fresh - Fleet Manager</div>
+        <div class="nav-menu">
+            <a href="manager.html" class="active">Route Assignment</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="nav-user">
+            <span id="managerName"></span>
+            <button onclick="handleLogout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main>
+            <section class="driver-management">
+                <h2>Driver & Vehicle Management</h2>
+                <div class="controls">
+                    <button id="addDriverBtn" class="btn btn-primary">+ Add Driver</button>
+                    <button id="addVehicleBtn" class="btn btn-secondary">+ Add Vehicle</button>
+                </div>
+                <div id="driverList" class="driver-list"></div>
+            </section>
+
+            <section class="route-optimization">
+                <h2>Route Optimization</h2>
+                <div id="dayTabs" class="day-tabs"></div>
+                <div class="controls">
+                    <button id="loadSample" class="btn btn-secondary">Load Sample Deliveries</button>
+                    <button id="addDelivery" class="btn btn-primary">+ Add Delivery</button>
+                </div>
+                <div id="deliveryList" class="delivery-list"></div>
+                <button id="optimizeBtn" class="btn btn-success">Optimize & Generate Routes</button>
+            </section>
+
+            <section class="route-assignment" id="assignmentSection" style="display:none;">
+                <h2>Assign Routes to Drivers</h2>
+                <div id="routeAssignments" class="route-assignments"></div>
+                <button id="saveAssignments" class="btn btn-success">Save Assignments</button>
+            </section>
+
+            <section class="manager-checklist-section">
+                <h2>Delivery Checklist</h2>
+                <div id="managerChecklist" class="checklist"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="driverModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="driverModal">&times;</span>
+            <h2>Add Driver</h2>
+            <form id="driverForm">
+                <div class="form-group">
+                    <label>Driver Name</label>
+                    <input type="text" id="driverName" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="driverUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="driverPassword" required>
+                </div>
+                <button type="submit" class="btn btn-success">Add Driver</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="vehicleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="vehicleModal">&times;</span>
+            <h2>Add Vehicle</h2>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label>Registration Number</label>
+                    <input type="text" id="vehicleReg" placeholder="e.g. KCA 001A" required>
+                </div>
+                <div class="form-group">
+                    <label>Vehicle Type</label>
+                    <select id="vehicleType">
+                        <option value="Delivery Van">Delivery Van</option>
+                        <option value="Refrigerated Van">Refrigerated Van</option>
+                        <option value="Pickup Truck">Pickup Truck</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success">Add Vehicle</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="manager.js"></script>
+</body>
+</html>

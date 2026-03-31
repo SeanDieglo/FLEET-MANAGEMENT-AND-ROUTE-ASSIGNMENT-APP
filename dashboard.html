@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Matunda Fresh</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🚚 Matunda Fresh - Dashboard</div>
+        <div class="nav-menu">
+            <a href="manager.html">Route Assignment</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+        </div>
+        <div class="nav-user">
+            <span id="userName"></span>
+            <button onclick="handleLogout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Fleet Overview</h1>
+            <div id="lastUpdate"></div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalDrivers">0</h3>
+                <p>Active Drivers</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalRoutes">0</h3>
+                <p>Routes Today</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalDeliveries">0</h3>
+                <p>Total Deliveries</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalDistance">0 km</h3>
+                <p>Total Distance</p>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h2>Routes by Time Window</h2>
+                <canvas id="timeWindowChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2>Deliveries by Perishability</h2>
+                <canvas id="priorityChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2>Distance per Route</h2>
+                <canvas id="distanceChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2>Expected Traffic Conditions</h2>
+                <canvas id="trafficChart"></canvas>
+            </div>
+        </div>
+
+        <div class="route-roster">
+            <h2>Delivery Roster</h2>
+            <div id="rosterTable"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

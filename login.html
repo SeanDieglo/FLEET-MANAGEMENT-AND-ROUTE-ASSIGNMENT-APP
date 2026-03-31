@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Matunda Fresh</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <h1> Matunda Fresh</h1>
+            <h2>Route Optimizer</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" required>
+                        <button type="button" id="togglePassword" class="toggle-pw" aria-label="Show password">👁</button>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-success">Login</button>
+            </form>
+            
+            <div id="onlineStatus" class="online-status"></div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const session = login(username, password);
+            if (session) {
+                // Redirect based on role
+                switch(session.role) {
+                    case 'admin':
+                    case 'manager':
+                        window.location.href = 'manager.html';
+                        break;
+                    case 'driver':
+                        window.location.href = 'driver.html';
+                        break;
+                    default:
+                        window.location.href = 'dashboard.html';
+                }
+            } else {
+                alert('Invalid credentials');
+            }
+        });
+        
+        // Show online/offline status
+        function updateOnlineStatus() {
+            const status = document.getElementById('onlineStatus');
+            if (navigator.onLine) {
+                status.innerHTML = '🟢 Online';
+                status.className = 'online-status online';
+            } else {
+                status.innerHTML = '🔴 Offline - Data will sync when reconnected';
+                status.className = 'online-status offline';
+            }
+        }
+        
+        updateOnlineStatus();
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', () => {
+            const pw = document.getElementById('password');
+            const btn = document.getElementById('togglePassword');
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                btn.textContent = '🙈';
+            } else {
+                pw.type = 'password';
+                btn.textContent = '👁';
+            }
+        });
+    </script>
+</body>
+</html>
